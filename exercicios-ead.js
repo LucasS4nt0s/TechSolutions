@@ -1,5 +1,4 @@
-/*100%
-CONTEXTO DO DESAFIO:
+/* 100% CONTEXTO DO DESAFIO:
 
 Você foi contratado como desenvolvedor júnior pela agência web "TechSolutions". 
 A empresa precisa automatizar o cálculo de propostas comerciais de novos sites. 
@@ -13,7 +12,7 @@ ATENÇÃO ÀS RESTRIÇÕES TÉCNICAS:
 • NÃO utilize Arrow Functions (=>) nesta atividade.
 • Todas as saídas devem ser exibidas de forma clara no Console.
 
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------- 
 PARTE 1: DEFINIÇÃO DE DADOS DO PROJETO
 --------------------------------------------------------------------------------
 Crie as variáveis necessárias para armazenar as seguintes informações:
@@ -26,8 +25,21 @@ Crie as variáveis necessárias para armazenar as seguintes informações:
 • Prazo é urgente: false (booleano)
 • Código promocional fornecido pelo cliente: "100" (em texto/string)
 
---------------------------------------------------------------------------------
-PARTE 2: FUNÇÃO TRADICIONAL DE CUSTO BRUTO COM PARÂMETRO PADRÃO
+-------------------------------------------------------------------------------- */
+const  nomeCliente = "Padaria Central";
+let  tipoProjeto = {
+    "LANDING_PAGE": "Landing Page",
+    "INSTITUCIONAL": "Institucional",
+    "E-COMMERCE": "E-Commerce"
+};
+const horasEstimadas = 40;
+const valorHora = 75.00;
+const taxaServidor = 150.00;
+const clienteParceiro = true;
+const prazoUrgente = false;
+const codigoCupom = "100";
+
+/* PARTE 2: FUNÇÃO TRADICIONAL DE CUSTO BRUTO COM PARÂMETRO PADRÃO
 --------------------------------------------------------------------------------
 Crie uma função padrão (utilizando a palavra-chave function) chamada:
 calcularCustoBruto(horas, valorHora, taxaServidor)
@@ -41,8 +53,16 @@ Regras de negócio:
 Teste da função:
 Invoque a função passando as variáveis do projeto e guarde o resultado em uma constante chamada custoBruto.
 
---------------------------------------------------------------------------------
-PARTE 3: CLASSIFICAÇÃO DO PORTE DO PROJETO (ESTRUTURA CONDICIONAL)
+-------------------------------------------------------------------------------- */
+
+function calcularCustoBruto(horas, valorHora, taxaServidor = 120.00) {
+    const custoMaoDeObra = horas * valorHora;
+    return custoMaoDeObra + taxaServidor;
+}
+const custoBruto = calcularCustoBruto (40, 75.00, 150.00);
+console.log(`Custo Bruto: R$ ${custoBruto.toFixed(2)}`);
+
+/* PARTE 3: CLASSIFICAÇÃO DO PORTE DO PROJETO (ESTRUTURA CONDICIONAL)
 --------------------------------------------------------------------------------
 Crie uma função padrão chamada:
 classificarPorteProjeto(horas)
@@ -55,8 +75,9 @@ Regras de negócio:
 Teste da função:
 Guarde o porte retornado em uma constante chamada porteProjeto.
 
---------------------------------------------------------------------------------
-PARTE 4: AVALIAÇÃO DE DESCONTO E CONDIÇÃO COMERCIAL
+-------------------------------------------------------------------------------- */
+
+/* PARTE 4: AVALIAÇÃO DE DESCONTO E CONDIÇÃO COMERCIAL
 --------------------------------------------------------------------------------
 Crie uma função padrão chamada:
 calcularDesconto(valorBruto, eParceiro, codigoCupom)
@@ -76,8 +97,9 @@ Regras de negócio:
 Teste da função:
 Guarde o desconto calculado em uma constante chamada valorDesconto.
 
---------------------------------------------------------------------------------
-PARTE 5: TAXA DE URGÊNCIA (OPERADOR TERNÁRIO OU IF SIMPLES)
+-------------------------------------------------------------------------------- */
+
+/*PARTE 5: TAXA DE URGÊNCIA (OPERADOR TERNÁRIO OU IF SIMPLES)
 --------------------------------------------------------------------------------
 Crie uma função padrão chamada:
 calcularTaxaUrgencia(valorBruto, prazoUrgente)
@@ -90,8 +112,9 @@ Regras de negócio:
 Teste da função:
 Guarde a taxa em uma constante chamada adicionalUrgencia.
 
---------------------------------------------------------------------------------
-PARTE 6: RESUMO DA PROPOSTA VIA FUNÇÃO ANÔNIMA (EXPRESSION)
+-------------------------------------------------------------------------------- */
+
+/* PARTE 6: RESUMO DA PROPOSTA VIA FUNÇÃO ANÔNIMA (EXPRESSION)
 --------------------------------------------------------------------------------
 Armazene em uma constante chamada gerarRelatorioProposta uma FUNÇÃO ANÔNIMA.
 
@@ -116,8 +139,9 @@ Taxa Adicional de Urgência:  R$ 0.00
 VALOR TOTAL DA PROPOSTA:     R$ 2835.00
 ==================================================
 
---------------------------------------------------------------------------------
-PARTE 7: EXECUÇÃO PRINCIPAL
+-------------------------------------------------------------------------------- */
+
+/* PARTE 7: EXECUÇÃO PRINCIPAL
 --------------------------------------------------------------------------------
 No final do arquivo:
 1. Calcule o valor final da proposta: (custoBruto - valorDesconto + adicionalUrgencia).
