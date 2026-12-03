@@ -35,7 +35,7 @@ let  tipoProjeto = {
 const horasEstimadas = 40;
 const valorHora = 75.00;
 const taxaServidor = 150.00;
-const clienteParceiro = true;
+const eParceiro = true;
 const prazoUrgente = false;
 const codigoCupom = "100";
 
@@ -60,7 +60,6 @@ function calcularCustoBruto(horas, valorHora, taxaServidor = 120.00) {
     return custoMaoDeObra + taxaServidor;
 }
 const custoBruto = calcularCustoBruto (40, 75.00, 150.00);
-console.log(`Custo Bruto: R$ ${custoBruto.toFixed(2)}`);
 
 /* PARTE 3: CLASSIFICAÇÃO DO PORTE DO PROJETO (ESTRUTURA CONDICIONAL)
 --------------------------------------------------------------------------------
@@ -77,6 +76,17 @@ Guarde o porte retornado em uma constante chamada porteProjeto.
 
 -------------------------------------------------------------------------------- */
 
+function classificarPorteProjeto (horas) {
+   if (horas <= 20) {
+      return "PORTE PEQUENO";
+   } else if ( horas <= 50) {
+      return "PORTE MÉDIO";
+   } else {
+      return "PORTE GRANDE"
+   }
+}
+
+const porteProjeto = classificarPorteProjeto (40);
 /* PARTE 4: AVALIAÇÃO DE DESCONTO E CONDIÇÃO COMERCIAL
 --------------------------------------------------------------------------------
 Crie uma função padrão chamada:
@@ -99,6 +109,19 @@ Guarde o desconto calculado em uma constante chamada valorDesconto.
 
 -------------------------------------------------------------------------------- */
 
+function calcularDesconto(custoBruto, eParceiro, codigoCupom) {
+   if (codigoCupom === 100) {
+      return "Cupom inválido por divergência de tipo!";
+   } else if (codigoCupom === 100 && eParceiro === true) {
+      return custoBruto * 0.15; 
+   } else if (eParceiro === true) {
+      return custoBruto * 0.10; }
+      else {
+         return custoBruto * 0;
+   }
+}
+const valorDesconto = calcularDesconto (3150.00, true, "100"); 
+
 /*PARTE 5: TAXA DE URGÊNCIA (OPERADOR TERNÁRIO OU IF SIMPLES)
 --------------------------------------------------------------------------------
 Crie uma função padrão chamada:
@@ -113,6 +136,16 @@ Teste da função:
 Guarde a taxa em uma constante chamada adicionalUrgencia.
 
 -------------------------------------------------------------------------------- */
+
+function calcularTaxaUrgencia(custoBruto, prazoUrgente) {
+   if (prazoUrgente === true) {
+      let taxainclusa = custoBruto + (custoBruto * 0.20)
+      return taxainclusa
+   } else {
+      return custoBruto * 0;
+   }
+}
+const adicionalUrgencia = calcularTaxaUrgencia (3150.00, false);
 
 /* PARTE 6: RESUMO DA PROPOSTA VIA FUNÇÃO ANÔNIMA (EXPRESSION)
 --------------------------------------------------------------------------------
@@ -141,9 +174,28 @@ VALOR TOTAL DA PROPOSTA:     R$ 2835.00
 
 -------------------------------------------------------------------------------- */
 
+const gerarRelatorioProposta = function (nomeCliente, tipoProjeto, porteProjeto, custoBruto, valorDesconto, adicionalUrgencia, valorFinal) {
+   return `==================================================
+           PROPOSTA COMERCIAL • TECHSOLUTIONS
+==================================================
+Cliente: ${nomeCliente}
+Serviço: ${tipoProjeto} | Classificação: ${porteProjeto}
+--------------------------------------------------
+Valor Bruto dos Serviços:    R$ ${custoBruto.toFixed(2)}
+Desconto Comercial Aplicado: R$ ${valorDesconto.toFixed(2)}
+Taxa Adicional de Urgência:  R$ ${adicionalUrgencia.toFixed(2)}
+--------------------------------------------------
+VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal.toFixed(2)}
+==================================================`
+}
+
 /* PARTE 7: EXECUÇÃO PRINCIPAL
 --------------------------------------------------------------------------------
 No final do arquivo:
 1. Calcule o valor final da proposta: (custoBruto - valorDesconto + adicionalUrgencia).
 2. Execute a função gerarRelatorioProposta passando todos os dados processados.
 */
+
+let valorFinal =  adicionalUrgencia + (custoBruto - valorDesconto);
+const relatorioFinal = gerarRelatorioProposta ("Padaria Central", "E-COMMERCE", porteProjeto, custoBruto, valorDesconto, adicionalUrgencia, valorFinal);
+console.log (relatorioFinal);
